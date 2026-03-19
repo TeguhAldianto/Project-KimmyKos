@@ -1,59 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏡 Kimmy Kost Putri - Backend API
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
 </p>
 
-## About Laravel
+## 📖 Tentang Proyek
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Project-KimmyKos** adalah layanan RESTful API *backend* yang dibangun menggunakan framework **Laravel**. API ini bertugas untuk menyediakan data dinamis bagi aplikasi *frontend* (Next.js) dari layanan penyewaan **Kimmy Kost Putri**. 
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Sistem ini mengelola data inti seperti daftar lokasi cabang kos, galeri foto fasilitas, hingga ulasan/testimoni dari para penghuni.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ Fitur Utama (API Endpoints)
 
-## Learning Laravel
+Proyek ini menyediakan beberapa *endpoint* API publik yang dikonsumsi oleh *frontend*:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- `GET /api/locations` : Mengambil daftar cabang lokasi Kimmy Kost beserta detail fasilitasnya (jumlah lantai, kamar, dan deskripsi).
+- `GET /api/gallery` : Mengambil daftar aset foto untuk ditampilkan pada komponen *grid gallery* di website.
+- `GET /api/testimonials` : Mengambil daftar ulasan jujur beserta *rating* dari penghuni setia.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🚀 Persyaratan Sistem
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Sebelum menjalankan proyek ini, pastikan sistem kamu memiliki:
+- PHP >= 8.2
+- Composer
+- MySQL / MariaDB / SQLite
 
-## Agentic Development
+## 🛠️ Instalasi & Konfigurasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Ikuti langkah-langkah berikut untuk menjalankan API ini di *local machine* (komputer) kamu:
 
-```bash
-composer require laravel/boost --dev
+1. **Clone repository ini**
+   ```bash
+   git clone [https://github.com/teguhaldianto/project-kimmykos.git](https://github.com/teguhaldianto/project-kimmykos.git)
+   cd project-kimmykos
+   ```
 
-php artisan boost:install
-```
+2. **Install dependensi PHP melalui Composer**
+   ```bash
+   composer install
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+3. **Siapkan file Environment**
+   Duplikat file `.env.example` menjadi `.env`.
+   ```bash
+   cp .env.example .env
+   ```
 
-## Contributing
+4. **Generate Application Key**
+   ```bash
+   php artisan key:generate
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. **Konfigurasi Database**
+   Buka file `.env` dan sesuaikan kredensial database kamu:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=kimmy_kos_db
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-## Code of Conduct
+6. **Jalankan Migrasi dan Seeder**
+   *(Langkah ini akan membuat tabel di database dan mengisi data awal / dummy data)*
+   ```bash
+   php artisan migrate --seed
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+7. **Jalankan Development Server**
+   ```bash
+   php artisan serve
+   ```
+   API sekarang dapat diakses melalui `http://localhost:8000`.
 
-## Security Vulnerabilities
+## 📂 Struktur Proyek Terkait API
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Controllers:** `app/Http/Controllers/Api/` (Berisi logika bisnis untuk Location, Gallery, dan Testimonial).
+- **Models:** `app/Models/` (Representasi tabel database).
+- **Migrations:** `database/migrations/` (Skema pembentukan tabel).
+- **Routes:** `routes/api.php` (Pendaftaran rute API endpoint).
 
-## License
+## 🔒 Lisensi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# Project-KimmyKos
+Proyek ini adalah perangkat lunak sumber terbuka (open-sourced software) di bawah lisensi [MIT license](https://opensource.org/licenses/MIT).
+
+---
+*Didesain dan dikembangkan untuk mendukung kenyamanan hunian mahasiswi di tahun 2026 💕*
